@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>慕佳晨 — 内容运营 | 短视频编导 | AIGC 创作者</title>
+<style>
+:root {
+  --bg: #0d0d0d;
+  --surface: #151515;
+  --surface-hover: #1c1c1c;
+  --accent: #c4a0a0;
+  --accent-soft: rgba(196, 160, 160, 0.12);
+  --accent-glow: rgba(196, 160, 160, 0.25);
+  --text: #ffffff;
+  --text-secondary: #aaaaaa;
+  --text-muted: #777777;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(196, 160, 160, 0.3);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --max-width: 1100px;
+  --nav-height: 60px;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+
+/* ---- NAV ---- */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: rgba(13, 13, 13, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.nav.scrolled { background: rgba(13, 13, 13, 0.95); }
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 1px;
+  transition: color 0.25s;
+}
+.nav-logo:hover { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.25s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transition: width 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--accent); }
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+/* Mobile nav toggle */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text);
+  transition: all 0.3s;
+  border-radius: 1px;
+}
+
+/* ---- SECTION ---- */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 90px 24px;
+}
+
+.section-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 48px;
+  letter-spacing: 0.5px;
+}
+
+@keyframes ringPulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.55; }
+}
+
+/* ---- HERO ---- */
+.hero {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 140px 24px 90px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  min-height: 100vh;
+}
+
+.hero-left { flex: 1; }
+
+.hero-greeting {
+  font-size: 16px;
+  color: var(--accent);
+  margin-bottom: 16px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+
+.hero-desc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  max-width: 440px;
+}
+
+.hero-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.hero-contact span {
+  font-size: 14px;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.hero-right {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-right::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent), transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+animation: ringPulse 3.5s ease-in-out infinite;
+}
+
+.hero-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- WHAT I DO ---- */
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card-wid {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-wid:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.card-wid-icon {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.card-wid h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.card-wid p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ---- PROJECTS ---- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.project-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.project-time {
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.project-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-desc.expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.project-btn {
+  align-self: flex-start;
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 6px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  transition: background 0.3s, color 0.3s;
+  font-weight: 500;
+  cursor: pointer;
+  background: none;
+  letter-spacing: 0.5px;
+}
+
+.project-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+  transform: scale(1.04);
+}
+
+/* ---- SKILLS ---- */
+.skills-group { margin-bottom: 36px; }
+
+.skills-group:last-child { margin-bottom: 0; }
+
+.skills-group-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tag {
+  display: inline-block;
+  font-size: 13px;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: border-color 0.3s, transform 0.3s;
+  letter-spacing: 0.5px;
+}
+
+.skill-tag:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ---- VIBECODING ---- */
+.vibecoding-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.vibe-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vibe-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.vibe-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+.vibe-card-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vibe-card-detail {
+  display: none;
+}
+
+.vibe-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.vibe-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.vibe-card-btn {
+  align-self: flex-start;
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 6px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  transition: background 0.3s, color 0.3s;
+  font-weight: 500;
+  cursor: pointer;
+  background: none;
+  letter-spacing: 0.5px;
+}
+
+.vibe-card-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+  transform: scale(1.04);
+}
+
+/* ---- WORKS ---- */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.work-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+  display: flex;
+  flex-direction: column;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.work-card:hover .work-thumb-img {
+  transform: scale(1.05);
+}
+
+.work-thumb {
+  width: 100%;
+  height: 200px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  opacity: 0.3;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.4s, font-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.play-btn {
+  position: absolute;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s, background 0.3s;
+  pointer-events: none;
+}
+.work-thumb:hover .play-btn {
+  transform: scale(1.1);
+  background: var(--accent);
+}
+
+.work-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, var(--surface) 100%);
+}
+
+.work-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.work-body h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+.work-body .work-category {
+  font-size: 12px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.work-body p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  flex: 1;
+}
+
+/* ---- CONTACT ---- */
+.contact-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 48px 36px;
+}
+
+.contact-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.contact-subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  transition: transform 0.25s;
+}
+
+.contact-item:hover {
+  transform: translateX(6px);
+}
+
+.contact-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: background 0.3s;
+}
+.contact-item:hover .contact-icon {
+  background: var(--accent-glow);
+}
+
+.contact-item a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.contact-item a:hover { color: var(--accent); }
+
+.contact-note {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ---- FOOTER ---- */
+.footer {
+  text-align: center;
+  padding: 32px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* ---- SCROLL REVEAL ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.05s; }
+.reveal-delay-2 { transition-delay: 0.12s; }
+.reveal-delay-3 { transition-delay: 0.19s; }
+.reveal-delay-4 { transition-delay: 0.26s; }
+.reveal-delay-5 { transition-delay: 0.33s; }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 120px 24px 60px;
+    gap: 36px;
+    min-height: auto;
+  }
+  .hero-desc { max-width: 100%; margin: 0 auto; }
+  .hero-title { font-size: 30px; }
+  .hero-right { width: 140px; height: 140px; }
+
+  .cards-row { grid-template-columns: repeat(2, 1fr); }
+  .vibecoding-grid { grid-template-columns: repeat(2, 1fr); }
+  .works-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+
+  .nav-links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background: rgba(13, 13, 13, 0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 20px 24px;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero { padding: 110px 20px 50px; }
+  .hero-title { font-size: 26px; }
+  .hero-greeting { font-size: 14px; }
+  .hero-right { width: 120px; height: 120px; }
+
+  .section { padding: 60px 20px; }
+  .section-title { font-size: 26px; margin-bottom: 32px; }
+
+  .cards-row { grid-template-columns: 1fr; }
+  .vibecoding-grid { grid-template-columns: 1fr; }
+  .works-grid { grid-template-columns: 1fr; }
+
+  .projects-grid { grid-template-columns: 1fr; }
+
+  .contact-wrapper { padding: 28px 20px; }
+}
+
+/* ---- MODAL ---- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s, visibility 0.35s;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  width: calc(100% - 48px);
+  max-width: 640px;
+  max-height: 85vh;
+  overflow-y: auto;
+  transform: scale(0.9);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modal-overlay.open .modal-card {
+  transform: scale(1);
+}
+
+.modal-card h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+.modal-card .modal-desc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.modal-card .modal-desc strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.modal-card .modal-desc ul {
+  padding-left: 18px;
+  line-height: 1.8;
+}
+
+.modal-card .modal-desc ul li {
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.modal-card .vibe-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.25s;
+  line-height: 1;
+}
+.modal-close:hover { color: var(--accent); }
+
+.modal-card-wrapper {
+  position: relative;
+}
+
+/* ---- VIDEO MODAL ---- */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s, visibility 0.35s;
+}
+.video-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+.video-modal-inner {
+  position: relative;
+  width: calc(100% - 48px);
+  max-width: 900px;
+  transform: scale(0.92);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.video-modal.open .video-modal-inner {
+  transform: scale(1);
+}
+.video-modal video {
+  width: 100%;
+  border-radius: var(--radius);
+  outline: none;
+}
+.video-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  transition: color 0.25s;
+  line-height: 1;
+}
+.video-close:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo" style="text-decoration:none;">慕佳晨</a>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-greeting reveal">Hi, I'm 慕佳晨</p>
+    <h1 class="hero-title reveal reveal-delay-1">内容运营 | 短视频编导 | AIGC 创作者</h1>
+    <p class="hero-desc reveal reveal-delay-2">硕士在读，可一周内到岗，每周在岗 5 天，实习 6 个月。</p>
+    <div class="hero-contact reveal reveal-delay-2">
+      <span>mujiachen521@163.com</span>
+      <span>13205453389</span>
+    </div>
+  </div>
+  <div class="hero-right reveal reveal-delay-2">
+    <img class="hero-avatar" src="形象照 低清.jpg" alt="慕佳晨">
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section class="section" id="what-i-do">
+  <p class="section-label reveal">What I Do</p>
+  <h2 class="section-title reveal reveal-delay-1">核心能力</h2>
+  <div class="cards-row">
+    <div class="card-wid reveal reveal-delay-1">
+      <span class="card-wid-icon">🤖</span>
+      <h3>AI 内容全流程搭建</h3>
+      <p>熟练使用 ChatGPT、DeepSeek、即梦、可灵、Coze 搭建 AIGC 工作流，覆盖从创意到输出的完整链路。</p>
+    </div>
+    <div class="card-wid reveal reveal-delay-2">
+      <span class="card-wid-icon">🎬</span>
+      <h3>短视频内容运营</h3>
+      <p>从脚本策划、拍摄执行、后期剪辑到数据复盘，全链路操盘，用数据驱动内容迭代优化。</p>
+    </div>
+    <div class="card-wid reveal reveal-delay-3">
+      <span class="card-wid-icon">🎯</span>
+      <h3>项目制片统筹</h3>
+      <p>纪录片与商业项目全流程制片，从前期资源协调到后期交付，确保每个环节高效落地。</p>
+    </div>
+    <div class="card-wid reveal reveal-delay-4">
+      <span class="card-wid-icon">💻</span>
+      <h3>Vibecoding 开发</h3>
+      <p>自主学习 Vibecoding 技巧，独立搭建个人主页、秋招信息小程序、历史粘贴板软件等实用工具。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section class="section" id="projects">
+  <p class="section-label reveal">Featured Projects</p>
+  <h2 class="section-title reveal reveal-delay-1">实习 & 项目经历</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal reveal-delay-1">
+      <h3>好未来 — 编导实习生</h3>
+      <div class="project-meta">
+        <span class="project-time">2025.12 – 2026.03</span>
+        <span class="project-tag">AI 内容优化</span>
+        <span class="project-tag">5A 模型</span>
+        <span class="project-tag">DigitalClone123</span>
+        <span class="project-tag">数据提升</span>
+      </div>
+      <p class="project-desc">独立搭建 AI 内容生成流程，使用 ChatGPT、DeepSeek、即梦、DigitalClone123 形成可复用 AI 生产流程；基于 5A 模型拆解用户转化路径，持续优化提示词与内容节奏。视频 CTR 由 3.51% 提升至 6.43%，3 秒完播率由 12.23% 提升至 22.94%，转化率由 10.80% 提升至 11.30%。</p>
+      <span class="project-btn">View</span>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <h3>烟台雅悦母婴 — 新媒体运营</h3>
+      <div class="project-meta">
+        <span class="project-time">2026.03 – 2026.05</span>
+        <span class="project-tag">AI 混剪工作流</span>
+        <span class="project-tag">Coze 搭建</span>
+        <span class="project-tag">效率提升 4-6x</span>
+        <span class="project-tag">2000+ 素材库</span>
+      </div>
+      <p class="project-desc">自主学习 Coze 并独立搭建 AI 短视频混剪工作流，整合文案生成、自动字幕、AI 配音及自动配乐能力；将 30 秒视频制作时长由 45-60 分钟压缩至 10 分钟左右；建立 2000+ 结构化内容素材库，按场景、风格及转化目标进行标签分类。</p>
+      <span class="project-btn">View</span>
+    </div>
+
+    <div class="project-card reveal reveal-delay-3">
+      <h3>快手 — SKA 本地生活拍摄实习生</h3>
+      <div class="project-meta">
+        <span class="project-time">2025.07 – 2025.09</span>
+        <span class="project-tag">探店短视频</span>
+        <span class="project-tag">编导统筹</span>
+        <span class="project-tag">团购转化</span>
+      </div>
+      <p class="project-desc">围绕本地生活团购转化目标，参与餐饮探店类短视频策划与内容结构设计；通过模仿爆款内容结构、测试不同人物视角，优化用户观看路径与转化表达；承担拍摄现场编导与统筹工作，协同摄影及运营团队推进内容生产。</p>
+      <span class="project-btn">View</span>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <h3>网易 — 内容运营实习生</h3>
+      <div class="project-meta">
+        <span class="project-time">2024.05 – 2024.08</span>
+        <span class="project-tag">财经内容</span>
+        <span class="project-tag">单条播放 10W+</span>
+        <span class="project-tag">平台热搜</span>
+        <span class="project-tag">日均产出 10+</span>
+      </div>
+      <p class="project-desc">围绕财经热点搭建选题库并完成全平台内容策划与分发，单条视频平均播放量 10W+，多次进入平台热搜；基于传播数据持续优化标题、视频结构及内容节奏，日均产出 10+ 条视频素材。</p>
+      <span class="project-btn">View</span>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <h3>看中国 · 外国青年影像计划 — 制片 / AIGC 制作</h3>
+      <div class="project-meta">
+        <span class="project-time">2025.05 – 2025.06</span>
+        <span class="project-tag">15 天全流程制片</span>
+        <span class="project-tag">中外合作</span>
+        <span class="project-tag">AI 生图</span>
+        <span class="project-tag">AI 生视频</span>
+      </div>
+      <p class="project-desc">负责 15 天纪录影像项目全流程制片管理，统筹前期筹备、拍摄执行及后期跟进，对接中外导演、高校及文化部门等多方资源；独立使用豆包、即梦、可灵等 AI 工具完成 AI 生图及图生视频制作，用于历史场景还原与信息解释，解决历史素材缺失问题，提升纪录片叙事完整性与成片完成度。</p>
+      <span class="project-btn">View</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIBECODING -->
+<section class="section" id="vibecoding">
+  <p class="section-label reveal">Vibecoding</p>
+  <h2 class="section-title reveal reveal-delay-1">Vibecoding 作品</h2>
+  <div class="vibecoding-grid">
+    <div class="vibe-card reveal reveal-delay-1">
+      <h3>AI 求职个人主页</h3>
+      <p class="vibe-card-desc">莫兰迪豆沙红极简风格，展示 AI 策略运营、内容运营与 AIGC 能力，适配移动端的求职向个人主页。从零独立设计开发，完整呈现个人能力矩阵与项目成果。</p>
+      <div class="vibe-card-detail">
+        <p><strong>项目背景：</strong>作为一名非技术背景的应届生，求职时需要有一个能直观展示个人能力、项目成果与作品集的线上主页，而传统简历形式单一，难以呈现视频作品、项目细节等多元内容。因此在零代码基础的情况下，决定通过 Vibecoding 方式从零独立搭建一个属于自己的求职个人主页。</p>
+        <p style="margin-top:10px;"><strong>项目介绍：</strong>AI 求职个人主页是一个采用莫兰迪豆沙红极简风格的单文件响应式网页，涵盖首屏介绍、核心能力、实习项目经历、Vibecoding 作品、视频作品展示及联系方式六大模块。全站使用纯原生 HTML/CSS/JS 编写，零依赖、零框架，双击即可在浏览器中打开。实现了视频弹窗播放、滚动视差动画、移动端自适应导航等交互效果，在专业性与视觉表现力之间取得平衡。</p>
+      </div>
+      <div class="vibe-card-tags">
+        <span class="vibe-tag">HTML/CSS</span>
+        <span class="vibe-tag">响应式设计</span>
+        <span class="vibe-tag">Vibecoding</span>
+        <span class="vibe-tag">独立开发</span>
+      </div>
+      <span class="vibe-card-btn">View</span>
+    </div>
+
+    <div class="vibe-card reveal reveal-delay-2">
+      <h3>秋招信息小程序</h3>
+      <p class="vibe-card-desc">汇总整理秋招信息与求职攻略的实用小程序，支持信息筛选分类与实时推送，帮助应届生高效获取招聘动态，从零自学小程序开发并独立完成上线。</p>
+      <div class="vibe-card-detail">
+        <p><strong>项目背景：</strong>在了解了身边同学的秋招痛点，如多平台切换、海投后信息混乱等，独立设计并开发的一款微信小程序。非科班出身，从零搭建前后端，8 小时有效工作量完成上线。</p>
+        <p style="margin-top:10px;"><strong>项目介绍：</strong></p>
+        <ul style="margin-top:6px; padding-left:18px; color:var(--text-secondary); line-height:1.8;">
+          <li>借助 Claude Code 进行需求分析与架构设计，使用 DeepSeek V4 Pro 辅助代码生成与调试，从零完成数据库设计、API 开发到前端联调的全流程</li>
+          <li>实现了职位浏览与分类筛选、关键词搜索、简历上传、收藏等核心功能</li>
+          <li>设计了"投递看板"模块，将每份投递按进度分列展示，解决海投后信息管理混乱的问题</li>
+          <li>通过微信授权登录和定时任务自动更新岗位截止状态，降低日常维护成本</li>
+        </ul>
+      </div>
+      <div class="vibe-card-tags">
+        <span class="vibe-tag">小程序开发</span>
+        <span class="vibe-tag">信息聚合</span>
+        <span class="vibe-tag">自主学习</span>
+      </div>
+      <span class="vibe-card-btn">View</span>
+    </div>
+
+    <div class="vibe-card reveal reveal-delay-3">
+      <h3>ClipboardHistory — 跨平台剪贴板历史管理工具</h3>
+      <p class="vibe-card-desc">跨平台剪贴板历史管理桌面应用，支持文本、图片、文件等全类型记录回溯与快捷检索，AI 辅助开发完成，提升日常内容创作与办公效率。</p>
+      <div class="vibe-card-detail">
+        <p><strong>项目背景：</strong>日常高频使用复制粘贴（论文写作引用文献、收集 AI 提示词等），但系统剪贴板只能保留最近一条记录，历史内容容易丢失。现有工具大多收费或功能臃肿，缺少轻量够用的替代方案，于是自己动手解决。</p>
+        <p style="margin-top:10px;"><strong>项目介绍：</strong>一个常驻后台的小工具，自动记录每次复制的文本内容。点击菜单栏图标或按快捷键可唤出历史面板，支持搜索回溯、一键回填到剪贴板、置顶重要条目，以及按保留天数自动清理过期记录。</p>
+        <ul style="margin-top:10px; padding-left:18px; color:var(--text-secondary); line-height:1.8;">
+          <li>macOS 和 Windows 双平台适配，各自遵循原生系统交互习惯</li>
+          <li>菜单栏 / 系统托盘形态常驻后台，打开即用，不占用窗口空间</li>
+          <li>数据本地存储，不联网、不上传，隐私友好</li>
+        </ul>
+      </div>
+      <div class="vibe-card-tags">
+        <span class="vibe-tag">Electron</span>
+        <span class="vibe-tag">桌面应用</span>
+        <span class="vibe-tag">跨平台</span>
+        <span class="vibe-tag">AI 辅助开发</span>
+      </div>
+      <span class="vibe-card-btn">View</span>
+    </div>
+
+    <div class="vibe-card reveal reveal-delay-4">
+      <h3>图片文字翻译器</h3>
+      <p class="vibe-card-desc">一款 Mac 桌面应用，自动识别图片中的文字并翻译成 14 种语言，译文直接覆盖原图文字位置，支持手动微调翻译结果与文字样式，最后导出成品图。</p>
+      <div class="vibe-card-detail">
+        <p><strong>项目背景：</strong>工作中经常需要批量处理包含大量专有名词的图片，例如产品界面截图、技术文档、行业图表等。市面上的翻译工具普遍存在几个痛点：翻译结果无法直接覆盖原图、批量处理需要付费订阅、无法针对专有名词调整译文、不能微调文字位置和样式。始终找不到一个能同时兼顾"批量处理 + 精准翻译 + 自由修改 + 位置调整"的工具，于是我做了这个项目。</p>
+        <p style="margin-top:10px;"><strong>项目介绍：</strong>图片文字翻译器是一款 Mac 桌面应用，可以自动识别图片中的文字、翻译成目标语言、替换掉原文，并支持对翻译结果进行手动调整，最后导出成品图。</p>
+      </div>
+      <div class="vibe-card-tags">
+        <span class="vibe-tag">Electron</span>
+        <span class="vibe-tag">OCR 识别</span>
+        <span class="vibe-tag">多语言翻译</span>
+        <span class="vibe-tag">Vibecoding</span>
+      </div>
+      <span class="vibe-card-btn">View</span>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="section" id="works">
+  <p class="section-label reveal">Works</p>
+  <h2 class="section-title reveal reveal-delay-1">作品精选</h2>
+  <div class="works-grid">
+    <div class="work-card reveal reveal-delay-1" data-video="指尖上的海之纹路 ai动画(1).mp4">
+      <div class="work-thumb"><img src="beidiao-cover.jpg" alt="指尖上的海之纹路" class="work-thumb-img"><span class="play-btn">▶</span></div>
+      <div class="work-body">
+        <span class="work-category">AIGC 创作</span>
+        <h3>指尖上的海之纹路</h3>
+        <p>以动画形式还原中国贝雕的起源与发展，独立使用豆包、即梦等 AI 工具完成 AI 生图及图生视频制作，用于历史场景还原与信息解释，解决历史素材缺失问题，提升纪录片叙事完整性与成片完成度。</p>
+      </div>
+    </div>
+
+    <div class="work-card reveal reveal-delay-2" data-video="阿卡贝拉 12mb.mp4">
+      <div class="work-thumb"><img src="acappella-cover.jpg" alt="走进阿卡贝拉" class="work-thumb-img"><span class="play-btn">▶</span></div>
+      <div class="work-body">
+        <span class="work-category">微综艺</span>
+        <h3>走进阿卡贝拉</h3>
+        <p>荣获第二届微视听文艺盛典"优秀微综艺"奖。以阿卡贝拉音乐文化为核心，采用"访谈+互动+专业展示"节目形态，弱化传统说教，注重真实交流与现场音乐体验，实现艺术传播与娱乐表达的平衡。</p>
+      </div>
+    </div>
+
+    <div class="work-card reveal reveal-delay-1" data-video="花饽饽 19mb.mp4">
+      <div class="work-thumb"><img src="xiyou-cover.jpg" alt="戏游春节" class="work-thumb-img"><span class="play-btn">▶</span></div>
+      <div class="work-body">
+        <span class="work-category">创意短片</span>
+        <h3>戏游春节</h3>
+        <p>戏游春节之胶东花饽饽，非遗文化项目。以 AIGC 动画结合第一视角拍摄，模拟 VR 游戏沉浸式体验，带领观众"亲手"制作胶东非遗花饽饽，融合 AI 生图与视频生成技术，实现非遗文化的现代表达。</p>
+      </div>
+    </div>
+
+    <div class="work-card reveal reveal-delay-2" data-video="时尚+1 15mb.mp4">
+      <div class="work-thumb"><img src="fashion-cover.jpg" alt="时尚+1" class="work-thumb-img"><span class="play-btn">▶</span></div>
+      <div class="work-body">
+        <span class="work-category">微综艺</span>
+        <h3>时尚+1</h3>
+        <p>女性向时尚微综艺，旨在为受众提供最新时尚资讯与穿搭灵感。节目分为奇葩时尚、灵感地带、探店实拍、街拍时刻四个板块，由时尚主理人 Mumu 与 EE 带领观众畅游时尚界。</p>
+      </div>
+    </div>
+
+    <div class="work-card reveal reveal-delay-1" data-video="今天吃什么 19mb.mp4">
+      <div class="work-thumb"><img src="food-cover.jpg" alt="今天吃什么" class="work-thumb-img"><span class="play-btn">▶</span></div>
+      <div class="work-body">
+        <span class="work-category">创意短片</span>
+        <h3>今天吃什么</h3>
+        <p>宣传合理健康饮食习惯的创意短片。借助游戏卡片形式选择美食，提升交互体验；运用 Emoji 动画与 AI 动画作为转场，节奏轻快、衔接紧密，贴近年轻受众审美。</p>
+      </div>
+    </div>
+
+    <div class="work-card reveal reveal-delay-2" data-video="赤尾 23mb.mp4">
+      <div class="work-thumb"><img src="chiwei-cover.jpg" alt="同一个世界不同的TT" class="work-thumb-img"><span class="play-btn">▶</span></div>
+      <div class="work-body">
+        <span class="work-category">创意广告</span>
+        <h3>同一个世界不同的TT</h3>
+        <p>为赤尾品牌面具套系列打造的短视频广告，围绕"瞬时滑、持续滑、安心享"三大产品卖点，以抽象化视觉表达替代传统功能演示，用隐喻性画面语言传递品牌调性，在信息传达与审美表达之间取得平衡。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="contact-wrapper reveal">
+    <p class="section-label">Contact</p>
+    <h2 class="contact-title">Let's Connect</h2>
+    <p class="contact-subtitle">期待与你交流，欢迎通过以下方式联系我</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <span class="contact-icon">📧</span>
+        <a href="mailto:mujiachen521@163.com">mujiachen521@163.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📱</span>
+        <span>13205453389（电话 / 微信同号）</span>
+      </div>
+    </div>
+    <p class="contact-note">可一周内到岗，每周在岗 5 天，实习 6 个月</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>&copy; 2025 慕佳晨. All rights reserved.</p>
+</footer>
+
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+revealEls.forEach(el => observer.observe(el));
+
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+
+  // Update active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 100) {
+      current = sec.getAttribute('id');
+    }
+  });
+  links.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+});
+
+// Mobile nav toggle
+const toggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  navLinks.classList.toggle('mobile-open');
+});
+
+// Close mobile nav on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('mobile-open');
+  });
+});
+
+// Project card View toggle
+document.querySelectorAll('.project-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.project-card');
+    const desc = card.querySelector('.project-desc');
+    const isExpanded = desc.classList.toggle('expanded');
+    btn.textContent = isExpanded ? '收起' : 'View';
+  });
+});
+
+// Vibecoding card View — open modal
+document.querySelectorAll('.vibe-card-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.vibe-card');
+    const title = card.querySelector('h3').textContent;
+    const desc = card.querySelector('.vibe-card-desc').textContent;
+    const detail = card.querySelector('.vibe-card-detail');
+    const tags = card.querySelector('.vibe-card-tags').cloneNode(true);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML = `
+      <div class="modal-card-wrapper">
+        <button class="modal-close">&times;</button>
+        <div class="modal-card">
+          <h3>${title}</h3>
+          <div class="modal-desc">
+            <p>${desc}</p>
+            ${detail ? detail.innerHTML : ''}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const tagsSlot = overlay.querySelector('.modal-card');
+    tagsSlot.appendChild(tags);
+
+    overlay.querySelector('.modal-close').addEventListener('click', () => {
+      overlay.classList.remove('open');
+      setTimeout(() => overlay.remove(), 350);
+    });
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.classList.remove('open');
+        setTimeout(() => overlay.remove(), 350);
+      }
+    });
+
+    document.body.appendChild(overlay);
+    requestAnimationFrame(() => overlay.classList.add('open'));
+  });
+});
+
+// Work card video — click thumb to play in modal
+document.querySelectorAll('.work-card[data-video]').forEach(card => {
+  const thumb = card.querySelector('.work-thumb');
+  const videoSrc = card.getAttribute('data-video');
+  thumb.style.cursor = 'pointer';
+  thumb.addEventListener('click', () => {
+    const overlay = document.createElement('div');
+    overlay.className = 'video-modal';
+    overlay.innerHTML = `
+      <div class="video-modal-inner">
+        <button class="video-close">&times;</button>
+        <video controls autoplay>
+          <source src="${videoSrc}" type="video/mp4">
+        </video>
+      </div>
+    `;
+    const closeBtn = overlay.querySelector('.video-close');
+    const close = () => {
+      overlay.classList.remove('open');
+      setTimeout(() => overlay.remove(), 350);
+    };
+    closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) close();
+    });
+    document.addEventListener('keydown', function esc(e) {
+      if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
+    });
+    document.body.appendChild(overlay);
+    requestAnimationFrame(() => overlay.classList.add('open'));
+  });
+});
+</script>
+
+</body>
+</html>
