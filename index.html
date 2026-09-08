@@ -246,64 +246,14 @@ body {
   justify-content: center;
   position: relative;
   z-index: 1;
-  /* 液态玻璃 */
-  background: rgba(196, 160, 160, 0.04);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 32px;
-  box-shadow:
-    0 8px 48px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(196, 160, 160, 0.05) inset,
-    0 1px 0 rgba(255, 255, 255, 0.03) inset;
-  overflow: hidden;
   /* 交互过渡 */
-  transition: box-shadow 0.5s ease, border-color 0.5s ease, transform 0.15s ease-out;
+  transition: transform 0.15s ease-out;
   will-change: transform;
 }
 
 /* 卡片容器 */
 .hero-card-float {
   flex-shrink: 0;
-}
-
-.hero-right:hover {
-  border-color: rgba(196, 160, 160, 0.2);
-  box-shadow:
-    0 16px 64px rgba(0, 0, 0, 0.55),
-    0 0 60px rgba(196, 160, 160, 0.1),
-    0 0 0 1px rgba(196, 160, 160, 0.1) inset,
-    0 1px 0 rgba(255, 255, 255, 0.05) inset;
-}
-
-/* 玻璃对角线光痕 */
-.hero-right::before {
-  content: '';
-  position: absolute;
-  inset: -40%;
-  background: linear-gradient(
-    140deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.01) 48%,
-    rgba(255, 255, 255, 0.05) 50%,
-    rgba(255, 255, 255, 0.01) 52%,
-    transparent 70%
-  );
-  z-index: 3;
-  pointer-events: none;
-}
-
-/* 卡片底部暖光 */
-.hero-right::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 12%;
-  right: 12%;
-  height: 120px;
-  background: radial-gradient(ellipse at 50% 100%, rgba(196, 160, 160, 0.15) 0%, transparent 70%);
-  z-index: 2;
-  pointer-events: none;
 }
 
 /* 沙丘弧线装饰 */
@@ -315,17 +265,17 @@ body {
   z-index: 0;
 }
 .hero-arc--1 {
-  width: 320px;
-  height: 320px;
-  top: -120px;
-  right: -140px;
+  width: 300px;
+  height: 300px;
+  top: -50px;
+  right: -40px;
   animation: arcDrift1 10s ease-in-out infinite;
 }
 .hero-arc--2 {
-  width: 260px;
-  height: 260px;
-  bottom: -90px;
-  left: -110px;
+  width: 240px;
+  height: 240px;
+  bottom: -50px;
+  left: -40px;
   animation: arcDrift2 8s ease-in-out infinite;
 }
 
@@ -831,7 +781,7 @@ body {
   .hero-desc { max-width: 100%; margin: 0 auto; }
   .hero-greeting { font-size: 44px; line-height: 1; }
   .hero-title { font-size: 16px; }
-  .hero-right { width: 300px; height: 200px; border-radius: 24px; }
+  .hero-right { width: 300px; height: 200px; }
 	  .hero-avatar { width: 170px; height: 170px; }
 	  .hero-arc--1 { width: 200px; height: 200px; top: -80px; right: -90px; }
 	  .hero-arc--2 { width: 160px; height: 160px; bottom: -60px; left: -70px; }
@@ -864,7 +814,7 @@ body {
   .hero { padding: 110px 20px 50px; }
   .hero-greeting { font-size: 32px; line-height: 1; }
   .hero-title { font-size: 15px; }
-  .hero-right { width: 220px; height: 147px; border-radius: 20px; }
+  .hero-right { width: 220px; height: 147px; }
 	  .hero-avatar { width: 130px; height: 130px; }
 	  .hero-arc--1 { width: 140px; height: 140px; top: -60px; right: -60px; }
 	  .hero-arc--2 { width: 110px; height: 110px; bottom: -40px; left: -50px; }
