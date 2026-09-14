@@ -669,6 +669,142 @@ body {
   flex: 1;
 }
 
+/* ---- WORKS TABS ---- */
+.works-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.tab-btn {
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.tab-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.work-card.hidden-work { display: none; }
+
+/* ---- GALLERY (masonry) ---- */
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.masonry-item {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.masonry-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.masonry-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.masonry-item:hover img { transform: scale(1.04); }
+
+.masonry-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 10px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #fff;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.7));
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.masonry-item:hover .masonry-caption { opacity: 1; }
+
+/* ---- IMAGE LIGHTBOX ---- */
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 24px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.img-lightbox.open { opacity: 1; }
+
+.img-lightbox img {
+  max-width: min(92vw, 1100px);
+  max-height: 78vh;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.img-lightbox .lb-caption {
+  margin-top: 18px;
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.img-lightbox .lb-close {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.img-lightbox .lb-close:hover {
+  background: var(--accent);
+  transform: rotate(90deg);
+}
+
 /* ---- CONTACT ---- */
 .contact-wrapper {
   background: var(--surface);
@@ -789,6 +925,7 @@ body {
   .cards-row { grid-template-columns: repeat(2, 1fr); }
   .vibecoding-grid { grid-template-columns: repeat(2, 1fr); }
   .works-grid { grid-template-columns: 1fr; }
+  .masonry { grid-template-columns: repeat(3, 1fr); }
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -825,6 +962,7 @@ body {
   .cards-row { grid-template-columns: 1fr; }
   .vibecoding-grid { grid-template-columns: 1fr; }
   .works-grid { grid-template-columns: 1fr; }
+  .masonry { grid-template-columns: repeat(2, 1fr); }
 
   .projects-grid { grid-template-columns: 1fr; }
 
@@ -988,6 +1126,7 @@ body {
       <li><a href="#projects">实习经历</a></li>
       <li><a href="#vibecoding">Vibecoding</a></li>
       <li><a href="#works">作品精选</a></li>
+      <li><a href="#gallery">视觉设计</a></li>
       <li><a href="#contact">联系我</a></li>
     </ul>
   </div>
@@ -1197,8 +1336,15 @@ body {
 <section class="section" id="works">
   <p class="section-label reveal">Works</p>
   <h2 class="section-title reveal reveal-delay-1">作品精选</h2>
+  <div class="works-tabs reveal reveal-delay-1">
+    <button class="tab-btn active" data-filter="all">全部</button>
+    <button class="tab-btn" data-filter="aigc">AIGC 作品</button>
+    <button class="tab-btn" data-filter="weizongyi">微综艺</button>
+    <button class="tab-btn" data-filter="duanpian">创意短片</button>
+    <button class="tab-btn" data-filter="guanggao">创意广告</button>
+  </div>
   <div class="works-grid">
-    <div class="work-card reveal reveal-delay-1" data-video="乐豆逆袭：定局继承之战/乐豆逆袭：定局继承之战.mp4">
+    <div class="work-card reveal reveal-delay-1" data-category="aigc" data-video="乐豆逆袭：定局继承之战/乐豆逆袭：定局继承之战.mp4">
       <div class="work-thumb"><img src="乐豆逆袭：定局继承之战/乐豆逆袭：定局继承之战-封面.jpg" alt="乐豆逆袭：定局继承之战" class="work-thumb-img"><span class="play-btn">▶</span></div>
       <div class="work-body">
         <span class="work-category">AIGC 短剧 · 联想</span>
@@ -1207,7 +1353,7 @@ body {
       </div>
     </div>
 
-    <div class="work-card reveal reveal-delay-2" data-video="大话西游之联萌公益行/大话西游之联萌公益行_compressed.mp4">
+    <div class="work-card reveal reveal-delay-2" data-category="aigc" data-video="大话西游之联萌公益行/大话西游之联萌公益行_compressed.mp4">
       <div class="work-thumb"><img src="大话西游之联萌公益行/大话西游之联萌公益行-封面.jpg" alt="大话西游之联萌公益行" class="work-thumb-img"><span class="play-btn">▶</span></div>
       <div class="work-body">
         <span class="work-category">AIGC 短剧 · 联想</span>
@@ -1216,7 +1362,7 @@ body {
       </div>
     </div>
 
-    <div class="work-card reveal reveal-delay-1" data-video="秋天的第一杯奶茶2/秋天的第一杯奶茶_compressed.mp4">
+    <div class="work-card reveal reveal-delay-1" data-category="aigc" data-video="秋天的第一杯奶茶2/秋天的第一杯奶茶_compressed.mp4">
       <div class="work-thumb"><img src="秋天的第一杯奶茶2/ChatGPT Image Aug 7, 2026, 05_58_08 PM.png" alt="秋天的第一杯奶茶" class="work-thumb-img"><span class="play-btn">▶</span></div>
       <div class="work-body">
         <span class="work-category">AIGC 节气营销 · 联想</span>
@@ -1225,7 +1371,7 @@ body {
       </div>
     </div>
 
-    <div class="work-card reveal reveal-delay-2" data-video="指尖上的海之纹路 ai动画(1).mp4">
+    <div class="work-card reveal reveal-delay-2" data-category="aigc" data-video="指尖上的海之纹路 ai动画(1).mp4">
       <div class="work-thumb"><img src="beidiao-cover.jpg" alt="指尖上的海之纹路" class="work-thumb-img"><span class="play-btn">▶</span></div>
       <div class="work-body">
         <span class="work-category">AIGC 创作</span>
@@ -1234,7 +1380,7 @@ body {
       </div>
     </div>
 
-    <div class="work-card reveal reveal-delay-1" data-video="阿卡贝拉 12mb.mp4">
+    <div class="work-card reveal reveal-delay-1" data-category="weizongyi" data-video="阿卡贝拉 12mb.mp4">
       <div class="work-thumb"><img src="acappella-cover.jpg" alt="走进阿卡贝拉" class="work-thumb-img"><span class="play-btn">▶</span></div>
       <div class="work-body">
         <span class="work-category">微综艺</span>
@@ -1243,7 +1389,7 @@ body {
       </div>
     </div>
 
-    <div class="work-card reveal reveal-delay-2" data-video="花饽饽 19mb.mp4">
+    <div class="work-card reveal reveal-delay-2" data-category="duanpian" data-video="花饽饽 19mb.mp4">
       <div class="work-thumb"><img src="xiyou-cover.jpg" alt="戏游春节" class="work-thumb-img"><span class="play-btn">▶</span></div>
       <div class="work-body">
         <span class="work-category">创意短片</span>
@@ -1252,7 +1398,7 @@ body {
       </div>
     </div>
 
-    <div class="work-card reveal reveal-delay-1" data-video="时尚+1 15mb.mp4">
+    <div class="work-card reveal reveal-delay-1" data-category="weizongyi" data-video="时尚+1 15mb.mp4">
       <div class="work-thumb"><img src="fashion-cover.jpg" alt="时尚+1" class="work-thumb-img"><span class="play-btn">▶</span></div>
       <div class="work-body">
         <span class="work-category">微综艺</span>
@@ -1261,7 +1407,7 @@ body {
       </div>
     </div>
 
-    <div class="work-card reveal reveal-delay-2" data-video="今天吃什么 19mb.mp4">
+    <div class="work-card reveal reveal-delay-2" data-category="duanpian" data-video="今天吃什么 19mb.mp4">
       <div class="work-thumb"><img src="food-cover.jpg" alt="今天吃什么" class="work-thumb-img"><span class="play-btn">▶</span></div>
       <div class="work-body">
         <span class="work-category">创意短片</span>
@@ -1270,7 +1416,7 @@ body {
       </div>
     </div>
 
-    <div class="work-card reveal reveal-delay-1" data-video="赤尾 23mb.mp4">
+    <div class="work-card reveal reveal-delay-1" data-category="guanggao" data-video="赤尾 23mb.mp4">
       <div class="work-thumb"><img src="chiwei-cover.jpg" alt="同一个世界不同的TT" class="work-thumb-img"><span class="play-btn">▶</span></div>
       <div class="work-body">
         <span class="work-category">创意广告</span>
@@ -1281,8 +1427,34 @@ body {
   </div>
   <p style="text-align:center; color:var(--text-muted); font-size:13px; margin-top:28px; line-height:1.8;">
     更多完整高清作品，可复制以下链接前往网盘查看<br>
-    链接：<a href="https://pan.baidu.com/s/1TCXItMi3KK2HIlXZ0nTcmQ?pwd=ikss" target="_blank" style="color:var(--accent);">https://pan.baidu.com/s/1TCXItMi3KK2HIlXZ0nTcmQ?pwd=ikss</a>&nbsp;&nbsp;提取码：ikss
+    链接：通过网盘分享的文件：慕佳晨个人作品集<br>
+    链接: <a href="https://pan.baidu.com/s/18gJlyHYqY4vXH_JFyPYwhQ?pwd=vg9u" target="_blank" style="color:var(--accent);">https://pan.baidu.com/s/18gJlyHYqY4vXH_JFyPYwhQ?pwd=vg9u</a>&nbsp;&nbsp;提取码: vg9u
   </p>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <p class="section-label reveal">Visual Design</p>
+  <h2 class="section-title reveal reveal-delay-1">视觉设计</h2>
+  <div class="masonry">
+    <div class="masonry-item reveal"><img src="图片作品/联萌节宣传海报1.jpg" alt="联萌节宣传海报1" loading="lazy"><span class="masonry-caption">联萌节宣传海报 1</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/泡泡玛特打卡活动小红书宣传海报.jpg" alt="泡泡玛特打卡活动小红书宣传海报" loading="lazy"><span class="masonry-caption">泡泡玛特打卡活动小红书宣传海报</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/公益分享会私域传播海报.jpg" alt="公益分享会私域传播海报" loading="lazy"><span class="masonry-caption">公益分享会私域传播海报</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/联萌节权益系列海报1.jpg" alt="联萌节权益系列海报1" loading="lazy"><span class="masonry-caption">联萌节权益系列海报 1</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/联萌节宣传海报2.jpg" alt="联萌节宣传海报2" loading="lazy"><span class="masonry-caption">联萌节宣传海报 2</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/公益分享会线下引导海报.jpg" alt="公益分享会线下引导海报" loading="lazy"><span class="masonry-caption">公益分享会线下引导海报</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/联萌节权益系列海报2.jpg" alt="联萌节权益系列海报2" loading="lazy"><span class="masonry-caption">联萌节权益系列海报 2</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/超级联萌节复盘KV.jpg" alt="超级联萌节复盘KV" loading="lazy"><span class="masonry-caption">超级联萌节复盘 KV</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/联萌节权益系列海报3.jpg" alt="联萌节权益系列海报3" loading="lazy"><span class="masonry-caption">联萌节权益系列海报 3</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/联萌公益5周年文化衫设计稿.jpg" alt="联萌公益5周年文化衫设计稿" loading="lazy"><span class="masonry-caption">联萌公益 5 周年文化衫设计稿</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/超级联萌节主kv.jpg" alt="超级联萌节主kv" loading="lazy"><span class="masonry-caption">超级联萌节主 KV</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/联萌公益主kv.jpg" alt="联萌公益主kv" loading="lazy"><span class="masonry-caption">联萌公益主 KV</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/世界杯竞猜互动海报1.jpg" alt="世界杯竞猜互动海报1" loading="lazy"><span class="masonry-caption">世界杯竞猜互动海报 1</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/阿迪达斯ip联名活动.jpg" alt="阿迪达斯ip联名活动" loading="lazy"><span class="masonry-caption">阿迪达斯 IP 联名活动</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/世界杯竞猜互动海报2.jpg" alt="世界杯竞猜互动海报2" loading="lazy"><span class="masonry-caption">世界杯竞猜互动海报 2</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/世界杯竞猜互动海报3.jpg" alt="世界杯竞猜互动海报3" loading="lazy"><span class="masonry-caption">世界杯竞猜互动海报 3</span></div>
+    <div class="masonry-item reveal"><img src="图片作品/世界杯竞猜互动海报4.jpg" alt="世界杯竞猜互动海报4" loading="lazy"><span class="masonry-caption">世界杯竞猜互动海报 4</span></div>
+  </div>
 </section>
 
 <!-- CONTACT -->
@@ -1426,6 +1598,47 @@ if (heroCard) {
     heroCard.style.transform = '';
   });
 }
+
+// Works category tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.getAttribute('data-filter');
+    document.querySelectorAll('.work-card').forEach(card => {
+      const show = filter === 'all' || card.getAttribute('data-category') === filter;
+      card.classList.toggle('hidden-work', !show);
+    });
+  });
+});
+
+// Gallery lightbox
+document.querySelectorAll('.masonry-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const img = item.querySelector('img');
+    const caption = item.querySelector('.masonry-caption');
+    const overlay = document.createElement('div');
+    overlay.className = 'img-lightbox';
+    overlay.innerHTML = `
+      <button class="lb-close">&times;</button>
+      <img src="${img.src}" alt="${img.alt}">
+      <p class="lb-caption">${caption ? caption.textContent : img.alt}</p>
+    `;
+    const close = () => {
+      overlay.classList.remove('open');
+      setTimeout(() => overlay.remove(), 300);
+    };
+    overlay.querySelector('.lb-close').addEventListener('click', close);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) close();
+    });
+    document.addEventListener('keydown', function esc(e) {
+      if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
+    });
+    document.body.appendChild(overlay);
+    requestAnimationFrame(() => overlay.classList.add('open'));
+  });
+});
 
 // Work card video — click thumb to play in modal
 document.querySelectorAll('.work-card[data-video]').forEach(card => {
